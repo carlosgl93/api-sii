@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "SII API Integration",
+    "description": "Collection for testing SII DTE/Boletas/Facturas API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "API Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "SII Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sii/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "sii", "status"]
+        }
+      }
+    },
+    {
+      "name": "Validate DTE",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"folio\": \"123456\",\n  \"rut\": \"12345678-9\",\n  \"tipo\": 33,\n  \"fecha\": \"2024-01-15\",\n  \"total\": 119000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sii/dte/validate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "sii", "dte", "validate"]
+        }
+      }
+    },
+    {
+      "name": "Get DTE Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sii/dte/12345678-9/33/123456/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "sii", "dte", "12345678-9", "33", "123456", "status"]
+        }
+      }
+    },
+    {
+      "name": "Send Boletas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<EnvioBOLETA>\n  <!-- Mock XML content for boleta -->\n  <SetDTE>\n    <DTE>\n      <Documento>\n        <Encabezado>\n          <IdDoc>\n            <TipoDTE>39</TipoDTE>\n            <Folio>123456</Folio>\n          </IdDoc>\n        </Encabezado>\n      </Documento>\n    </DTE>\n  </SetDTE>\n</EnvioBOLETA>"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sii/boletas/envio",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "sii", "boletas", "envio"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
